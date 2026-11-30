@@ -132,6 +132,68 @@ RE = r"depois não tive mais retorno seu|realizar os procedimentos ainda é um o
 fu = collections.Counter(min(sum(1 for x in m if x[1] and re.search(RE, x[2])), 3) for m in bv.values())
 res["mensagens_de_reativacao_por_lead"] = dict(sorted(fu.items()))
 
+
+# --- momento do agendamento e leads "maduros"
+FIM = max(x[0] for m in ind.values() for x in m)
+def primeiro(m, rx, depois=0):
+    r = [x for x in m if x[1] and x[0] >= depois and re.search(rx, x[2], re.I)]
+    return r[0] if r else None
+def data_ofertada(txt, ref):
+    mm = re.search(r"(\d{1,2})/(\d{1,2})", txt)
+    if not mm: return None
+    try:
+        dd = datetime(ref.year, int(mm.group(2)), int(mm.group(1)), tzinfo=BRT)
+    except ValueError: return None
+    if dd < ref - timedelta(days=1): dd = dd.replace(year=ref.year + 1)
+    return (dd.date() - ref.date()).days
+t_h, t_tx, t_pg, antec, total_pago = [], [], [], [], []
+t_h_exp = []
+mesmo_dia = 0; n_h = 0
+for c, m in leads.items():
+    t0 = chegada(m)
+    if t0 is None: continue
+    h = primeiro(m, RX["horario"], t0)
+    if not h: continue
+    n_h += 1; t_h.append((h[0] - t0) / 60000); mesmo_dia += dt(h[0]).date() == dt(t0).date()
+    if util(dt(t0)): t_h_exp.append((h[0] - t0) / 60000)
+    a = data_ofertada(h[2], dt(h[0]))
+    if a is not None and 0 <= a < 120: antec.append(a)
+    tx = primeiro(m, RX["taxa"], h[0])
+    if tx:
+        t_tx.append((tx[0] - h[0]) / 60000)
+        pg = [x for x in m if (not x[1]) and x[0] > tx[0] and x[3].get("messageType") in ("ImageMessage", "DocumentMessage")]
+        if pg: t_pg.append((pg[0][0] - tx[0]) / 60000); total_pago.append((pg[0][0] - t0) / 3600000)
+med = lambda v: round(st.median(v), 1) if v else None
+res["momento_agendamento"] = {
+    "leads_com_horario_ofertado": n_h,
+    "min_ate_horario_mediana": med(t_h), "min_ate_horario_mediana_contato_no_expediente": med(t_h_exp), "n_horario_contato_no_expediente": len(t_h_exp), "horario_no_mesmo_dia": mesmo_dia,
+    "min_horario_ate_taxa_mediana": med(t_tx), "n_taxa": len(t_tx),
+    "min_taxa_ate_comprovante_mediana": med(t_pg), "n_comprovante": len(t_pg),
+    "horas_contato_ate_comprovante_mediana": med(total_pago),
+    "antecedencia_dias_do_primeiro_horario": {"n": len(antec), "mediana": med(antec), "ate_2_dias": sum(a <= 2 for a in antec),
+                                               "3_a_7": sum(3 <= a <= 7 for a in antec), "mais_7": sum(a > 7 for a in antec)}}
+def estagios(m):
+    t_q = [x[0] for x in m if x[1] and re.search(RX["qualifica"], x[2], re.I)]
+    resp = bool(t_q) and any((not x[1]) and x[0] > t_q[0] for x in m)
+    ixt = [i for i, x in enumerate(m) if x[1] and re.search(RX["taxa"], x[2], re.I)]
+    comp = bool(ixt) and any((not x[1]) and x[3].get("messageType") in ("ImageMessage", "DocumentMessage") for x in m[ixt[-1] + 1:ixt[-1] + 30])
+    return {"resp": resp, "hor": has(m, RX["horario"]), "taxa": bool(ixt), "pago": has(m, RX["questionario"]) or comp}
+maduros = {c: m for c, m in leads.items() if chegada(m) and chegada(m) <= FIM - 48 * 3600000}
+fm = collections.Counter()
+for m in maduros.values():
+    e = estagios(m); fm["leads"] += 1
+    for k in ("resp", "hor", "taxa", "pago"): fm[k] += e[k]
+res["funil_leads_maduros_48h"] = dict(fm)
+stt = collections.Counter()
+for m in leads.values():
+    e = estagios(m)
+    ult_cli = max((x[0] for x in m if not x[1]), default=0)
+    if e["pago"]: stt["taxa paga"] += 1
+    elif FIM - ult_cli <= 48 * 3600000 and (FIM - chegada(m) <= 48 * 3600000 or e["resp"]) : stt["em andamento (atividade nas últimas 48 h)"] += 1
+    else: stt["parado (sem atividade do lead há mais de 48 h)"] += 1
+res["situacao_dos_leads_no_fim_da_janela"] = dict(stt)
+res["leads_com_ligacao"] = sum(any(x[3].get("messageType") == "call" for x in m) for m in leads.values())
+
 # --- confirmações de véspera
 conf = collections.Counter()
 for c, m in ind.items():

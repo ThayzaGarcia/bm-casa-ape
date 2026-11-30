@@ -1,4 +1,4 @@
-<title>Instituto Ceane Baggio · Atendimento</title>
+<title>Ceane Baggio · Diagnóstico</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -73,15 +73,21 @@ td.num,th.num{text-align:right;white-space:nowrap}
 .pill{font-size:13px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:3px 10px}
 .pill b{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--accent)}
 .small{font-size:13px;color:var(--muted)}
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.qa .card h3{font-size:15px}
+.qa .a{font-size:20px;font-weight:700}
+.qa .a.ok{color:var(--good)}.qa .a.mid{color:var(--warn)}.qa .a.low{color:var(--crit)}
+.step{display:grid;grid-template-columns:28px 1fr;gap:10px}
+.step .n{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:500}
 @media (max-width:560px){ .finding{grid-template-columns:1fr} .frow{grid-template-columns:1fr 44px} .frow span:first-child{grid-column:1/-1} }
 </style>
 
 <div class="wrap">
 
 <header>
-  <span class="eyebrow">Instituto Ceane Baggio · Dra. Ceane · Chapecó/SC</span>
-  <h1>Atendimento no WhatsApp: de onde vêm os leads e onde eles param</h1>
-  <p class="lead">Análise das conversas do número <span class="mono">+55 49 9999-5877</span>: velocidade de resposta, funil até o pagamento da taxa de agendamento, uso do roteiro e oportunidades.</p>
+  <span class="eyebrow">Instituto Ceane Baggio · Dra. Ceane · Diagnóstico do comercial</span>
+  <h1>Como o WhatsApp transforma contato em consulta agendada hoje</h1>
+  <p class="lead">Primeira avaliação do atendimento comercial, antes de qualquer investimento em tráfego: o que já funciona, onde o contato se perde e o que corrigir primeiro.</p>
   <div class="meta">
     <span>Período: <span class="mono">23/11 às 11h50 → 30/11 às 11h58</span> (horário de Brasília)</span>
     <span>Fonte: WhatsApp comercial, 294 conversas individuais</span>
@@ -90,48 +96,113 @@ td.num,th.num{text-align:right;white-space:nowrap}
 </header>
 
 <section>
-  <span class="eyebrow">Resumo</span>
-  <h2>O essencial</h2>
-  <div class="tiles">
-    <div class="tile"><span class="v">69</span><span class="l">leads novos em 7 dias: 39 de anúncio e 30 sem marca de anúncio</span></div>
-    <div class="tile"><span class="v">4,7 min</span><span class="l">mediana da 1ª resposta dentro do expediente</span></div>
-    <div class="tile"><span class="v">12,5 h</span><span class="l">mediana da 1ª resposta quando o lead chega fora do expediente (29 leads, 42%)</span></div>
-    <div class="tile"><span class="v">5</span><span class="l">taxas de agendamento pagas, 7% dos leads</span></div>
-    <div class="tile"><span class="v">88%</span><span class="l">das confirmações de véspera foram respondidas com "confirmado" (37 de 42)</span></div>
-    <div class="tile"><span class="v">~50%</span><span class="l">respondem às mensagens de follow-up (17 de 38 e 19 de 40)</span></div>
+  <span class="eyebrow">Respostas rápidas</span>
+  <h2>As quatro perguntas do diagnóstico</h2>
+  <div class="qa">
+    <div class="card"><h3>Existe script de atendimento?</h3><span class="a ok">Sim</span><p>O roteiro tem 10 etapas, do primeiro "olá" ao pós-procedimento, e mais de 40 textos padrão repetidos nas conversas.</p></div>
+    <div class="card"><h3>O script é seguido?</h3><span class="a mid">Em parte</span><p>O começo é seguido à risca: boas-vindas em 100% dos leads e pergunta da queixa em 85%. O meio fica irregular: cidade em 19%, horário em 31% e valor em 26%.</p></div>
+    <div class="card"><h3>O agendamento é feito na hora certa?</h3><span class="a mid">Em parte</span><p>No expediente o horário sai em cerca de 1 hora, e depois a taxa é pedida em 17 minutos. Mas só 32% dos contatos recebem horário, e o valor chega depois dele.</p></div>
+    <div class="card"><h3>Quantos chegam à consulta paga?</h3><span class="a low">7%</span><p>5 de 69 contatos novos pagaram a taxa de agendamento. Entre os 47 contatos com mais de 48 h de conversa, 3 (6%).</p></div>
   </div>
-  <ol class="list" style="padding-left:0">
-    <li class="finding"><span class="chip crit">Oportunidade</span><div class="body"><h3>65% dos leads que perguntaram o valor da consulta não receberam o valor</h3><p class="ev">17 leads perguntaram "quanto custa" ou "a avaliação é paga?". Só 6 receberam o valor depois. O roteiro apresenta o preço (R$ 300, com taxa antecipada de R$ 150) apenas depois de oferecer o horário, e quem pergunta antes costuma receber a mensagem de reativação em vez da resposta.</p></div></li>
-    <li class="finding"><span class="chip crit">Oportunidade</span><div class="body"><h3>A taxa de agendamento é o ponto em que o lead trava</h3><p class="ev">18 leads receberam o valor e a taxa, e 4 deles pagaram. Entre os que não pagaram, 5 não responderam, 4 disseram que vão pensar, e um perguntou "se eu não puder comparecer, perco a taxa?" Outra lead respondeu "não trabalho com sinal".</p></div></li>
-    <li class="finding"><span class="chip warn">Atenção</span><div class="body"><h3>Fora do expediente o lead espera até 12 horas</h3><p class="ev">10 leads chegaram no domingo e a clínica não enviou nenhuma mensagem nesse dia. A mediana de espera fora do expediente é de 12,5 h, e 19 leads esperaram mais de 12 h pela primeira resposta.</p></div></li>
-    <li class="finding"><span class="chip warn">Atenção</span><div class="body"><h3>Leads de anúncio engajam e pagam menos que os demais</h3><p class="ev">Entre os 39 leads de anúncio, 51% responderam à primeira pergunta e 1 pagou a taxa. Entre os 30 sem marca de anúncio, 77% responderam e 4 pagaram. A amostra é de 7 dias e os leads mais recentes ainda estão no funil, mas a diferença merece acompanhamento.</p></div></li>
-    <li class="finding"><span class="chip good">Positivo</span><div class="body"><h3>Resposta rápida, follow-up e confirmação de véspera funcionam</h3><p class="ev">Dentro do expediente, metade dos leads recebe a primeira resposta em até 5 minutos. O follow-up traz resposta de cerca de metade dos leads e a confirmação de véspera tem 88% de confirmação.</p></div></li>
-  </ol>
 </section>
 
 <section>
-  <span class="eyebrow">Volume</span>
-  <h2>Mensagens por dia</h2>
-  <p>Nas conversas individuais foram 2.308 mensagens recebidas e 3.721 enviadas pela clínica. Terça e quarta concentram o movimento. O domingo quase não tem atendimento.</p>
-  <div class="chart" id="chart">
-    <h3>Mensagens recebidas e enviadas por dia, 23 a 30/11</h3>
-    <svg id="days" viewBox="0 0 640 230" role="img" aria-label="Barras de mensagens recebidas e enviadas por dia"></svg>
-    <div class="legend"><span><i style="background:var(--accent2)"></i>Recebidas</span><span><i style="background:var(--accent)"></i>Enviadas pela clínica</span></div>
-    <span class="small">23/11 começa às 11h50 e 30/11 termina às 11h58. Inclui pacientes, leads e conversas internas. Passe o mouse para ver os valores.</span>
-    <div class="tip" id="tip" hidden></div>
+  <span class="eyebrow">Do contato ao agendamento</span>
+  <h2>De cada 100 pessoas que chamam, 7 pagam a taxa</h2>
+  <div class="funnel" id="funnel"></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Etapa</th><th class="num">Contatos</th><th class="num">% dos contatos</th><th class="num">% da etapa anterior</th><th class="num">Só contatos com +48 h</th></tr></thead>
+    <tbody>
+      <tr><td>Contatos novos</td><td class="num">69</td><td class="num">100%</td><td class="num">·</td><td class="num">47</td></tr>
+      <tr><td>Responderam à 1ª pergunta</td><td class="num">44</td><td class="num">64%</td><td class="num">64%</td><td class="num">32 (68%)</td></tr>
+      <tr><td>Receberam proposta de horário</td><td class="num">22</td><td class="num">32%</td><td class="num">50%</td><td class="num">18 (38%)</td></tr>
+      <tr><td>Receberam o valor e a taxa</td><td class="num">18</td><td class="num">26%</td><td class="num">82%</td><td class="num">15 (32%)</td></tr>
+      <tr><td>Taxa paga</td><td class="num">5</td><td class="num">7%</td><td class="num">28%</td><td class="num">3 (6%)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Contagem aproximada por trechos dos textos padrão. "Taxa paga" é a conversa em que o contato enviou comprovante depois da mensagem da taxa ou em que a clínica enviou o questionário pré-consulta. Um dos 5 pagamentos aconteceu sem a mensagem da taxa no WhatsApp. Agendamentos por ligação ou presenciais não aparecem aqui.</p>
+
+  <div class="tiles">
+    <div class="tile"><span class="v">25</span><span class="l">contatos (36%) não responderam à primeira pergunta</span></div>
+    <div class="tile"><span class="v">22</span><span class="l">responderam e não receberam horário (32% dos contatos)</span></div>
+    <div class="tile"><span class="v">13</span><span class="l">receberam o valor e a taxa e não pagaram</span></div>
   </div>
-  <h3>Leads novos por dia</h3>
-  <div class="pill-row">
-    <span class="pill">Seg 23/11 <b>5</b></span><span class="pill">Ter 24/11 <b>9</b></span><span class="pill">Qua 25/11 <b>6</b></span><span class="pill">Qui 26/11 <b>15</b></span><span class="pill">Sex 27/11 <b>9</b></span><span class="pill">Sáb 28/11 <b>10</b></span><span class="pill">Dom 29/11 <b>10</b></span><span class="pill">Seg 30/11 (até 11h58) <b>5</b></span>
+  <p>No fim da janela, 5 contatos tinham pago, 23 ainda estavam em conversa (atividade nas últimas 48 h) e 41 estavam parados, sem atividade do contato havia mais de 48 horas. Esses 41 são a fila para reativação.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Acertos e erros</span>
+  <h2>O que já funciona e o que está custando contato</h2>
+  <div class="two">
+    <div class="card">
+      <span class="chip good" style="align-self:flex-start">Acertos</span>
+      <ul>
+        <li><b>Roteiro definido e acolhedor.</b> Boas-vindas com o nome do contato em 62 de 62 conversas e pergunta aberta sobre o que incomoda.</li>
+        <li><b>Resposta rápida no expediente:</b> mediana de 4,7 minutos, e 22 de 68 contatos foram respondidos em até 5 minutos.</li>
+        <li><b>Processo ágil depois do horário:</b> a taxa é pedida em 17 minutos (mediana).</li>
+        <li><b>Confirmação de véspera eficiente:</b> 37 de 42 confirmaram (88%), com regras claras (chegar 10 min antes, cancelar com 24 h).</li>
+        <li><b>Follow-up estruturado:</b> cerca de metade responde às mensagens de reativação e 72% respondem ao acompanhamento pós-procedimento.</li>
+        <li><b>Questionário digital</b> no Clinicorp enviado depois do pagamento.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="chip crit" style="align-self:flex-start">Erros</span>
+      <ul>
+        <li><b>O valor chega tarde.</b> 17 contatos perguntaram o preço e 11 (65%) não receberam. O valor só aparece depois da oferta de horário.</li>
+        <li><b>A taxa gera dúvida.</b> "Perco a taxa se não puder comparecer?" e "não trabalho com sinal" apareceram. A regra de remarcação não é explicada junto com a cobrança.</li>
+        <li><b>Fora do expediente a espera é longa:</b> 42% dos contatos chegam fora do horário, com mediana de 12,5 h até a 1ª resposta. No domingo entraram 10 contatos e nenhuma mensagem foi enviada.</li>
+        <li><b>A cidade quase não é perguntada</b> (12 de 62), e dos 11 que informaram, 7 não são de Chapecó.</li>
+        <li><b>Follow-up genérico:</b> "não tive mais retorno seu" foi enviado em pelo menos 2 casos depois de o contato ter respondido.</li>
+        <li><b>Saudação fixa:</b> "Bom dia" em horário de tarde ou noite em 4 de 60 mensagens.</li>
+        <li><b>Dados sensíveis no número comercial:</b> conversas internas e fotos clínicas com nome de paciente circulam no mesmo número.</li>
+      </ul>
+    </div>
   </div>
-  <p class="small">Lead novo é a conversa que recebeu a mensagem de boas-vindas ou que chegou por anúncio. O anúncio do Instagram terminado em <span class="mono">DgLC7lPAVtD</span> trouxe 24 dos 39 leads de anúncio. Quem chega sem marca de anúncio pode vir de indicação, busca ou de um anúncio que não passou a marca.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Roteiro de atendimento</span>
+  <h2>Etapa por etapa: o que existe e quanto é seguido</h2>
+  <p>As etapas abaixo foram identificadas a partir dos textos que a equipe repete. Os percentuais são sobre os 62 contatos que receberam as boas-vindas.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Etapa</th><th class="num">Contatos</th><th class="num">%</th><th>Situação</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">1</td><td>Boas-vindas com o nome e apresentação da atendente</td><td class="num">62</td><td class="num">100%</td><td><span class="chip good">Seguido</span></td></tr>
+      <tr><td class="mono">2</td><td>"O que mais te incomoda no seu rosto?"</td><td class="num">53</td><td class="num">85%</td><td><span class="chip good">Seguido</span></td></tr>
+      <tr><td class="mono">3</td><td>Cidade (Chapecó ou outra)</td><td class="num">12</td><td class="num">19%</td><td><span class="chip warn">Pouco usado</span></td></tr>
+      <tr><td class="mono">4</td><td>"Podemos iniciar dessa forma?"</td><td class="num">20</td><td class="num">32%</td><td><span class="chip warn">Irregular</span></td></tr>
+      <tr><td class="mono">5</td><td>Oferta de horário</td><td class="num">19</td><td class="num">31%</td><td><span class="chip warn">Irregular</span></td></tr>
+      <tr><td class="mono">6</td><td>Consulta de R$ 300 e taxa antecipada de R$ 150</td><td class="num">16</td><td class="num">26%</td><td><span class="chip crit">Tarde demais</span></td></tr>
+      <tr><td class="mono">7</td><td>Comprovante e questionário no sistema</td><td class="num">5</td><td class="num">8%</td><td><span class="chip warn">Poucos chegam aqui</span></td></tr>
+      <tr><td class="mono">8</td><td>Confirmação de véspera e endereço</td><td class="num">42 enviadas</td><td class="num">·</td><td><span class="chip good">Seguido</span></td></tr>
+      <tr><td class="mono">9</td><td>Follow-up de reativação (1 a 3 mensagens)</td><td class="num">23</td><td class="num">37%</td><td><span class="chip warn">Com falhas</span></td></tr>
+      <tr><td class="mono">10</td><td>Acompanhamento pós-procedimento</td><td class="num">18 enviadas</td><td class="num">·</td><td><span class="chip good">Seguido</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Textos padrão completos estão salvos no arquivo de contexto desta cliente, para servirem de base a um roteiro revisado.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Momento do agendamento</span>
+  <h2>O horário é oferecido no momento certo?</h2>
+  <div class="tiles">
+    <div class="tile"><span class="v">61 min</span><span class="l">mediana até oferecer o horário, para quem chamou dentro do expediente (16 contatos)</span></div>
+    <div class="tile"><span class="v">11,8 h</span><span class="l">mediana geral até oferecer o horário (22 contatos), por causa dos contatos fora do expediente</span></div>
+    <div class="tile"><span class="v">55%</span><span class="l">receberam o horário no mesmo dia do contato (12 de 22)</span></div>
+    <div class="tile"><span class="v">17 min</span><span class="l">do horário à mensagem da taxa, mediana (12 contatos)</span></div>
+    <div class="tile"><span class="v">4 dias</span><span class="l">antecedência mediana do 1º horário oferecido: 5 em até 2 dias, 9 entre 3 e 7 dias, 2 acima de 7</span></div>
+    <div class="tile"><span class="v">32%</span><span class="l">dos contatos chegam a receber um horário (22 de 69)</span></div>
+  </div>
+  <ul class="list">
+    <li class="finding"><span class="chip warn">Leitura</span><div class="body"><h3>Quando o horário é oferecido, o processo é rápido; o gargalo é chegar nele</h3><p class="ev">Dentro do expediente o horário sai em cerca de 1 hora e a taxa em mais 17 minutos. O problema está antes: 36% dos contatos não respondem à primeira pergunta e 32% respondem e não recebem horário. O valor da consulta vem depois do horário, e é nessa mensagem que muitos contatos param.</p></div></li>
+  </ul>
 </section>
 
 <section>
   <span class="eyebrow">Velocidade de resposta</span>
   <h2>Rápida no expediente, lenta fora dele</h2>
   <div class="tbl"><table>
-    <thead><tr><th>Tempo até a 1ª resposta humana</th><th class="num">Leads</th><th class="num">Participação</th></tr></thead>
+    <thead><tr><th>Tempo até a 1ª resposta humana</th><th class="num">Contatos</th><th class="num">Participação</th></tr></thead>
     <tbody>
       <tr><td>Até 5 minutos</td><td class="num">22</td><td class="num">32%</td></tr>
       <tr><td>5 a 60 minutos</td><td class="num">13</td><td class="num">19%</td></tr>
@@ -140,82 +211,82 @@ td.num,th.num{text-align:right;white-space:nowrap}
       <tr><td>Mais de 24 horas</td><td class="num">5</td><td class="num">7%</td></tr>
     </tbody>
   </table></div>
-  <p class="small">68 leads com resposta. O expediente observado nos envios da equipe é de segunda a sexta, das 9h às 20h, e sábado das 9h às 15h. Domingo não há envios.</p>
+  <p class="small">68 contatos com resposta. O expediente observado nos envios da equipe é de segunda a sexta, das 9h às 20h, e sábado das 9h às 15h. Domingo não há envios. Mediana de 4,7 min no expediente e de 12,5 h fora dele.</p>
 </section>
 
 <section>
-  <span class="eyebrow">Funil</span>
-  <h2>Do primeiro contato à taxa paga</h2>
-  <div class="funnel" id="funnel"></div>
-  <p class="small">Contagem aproximada por palavras-chave. "Taxa paga" é a conversa em que o lead enviou comprovante depois da mensagem da taxa ou em que a clínica enviou o questionário pré-consulta. Um dos 5 pagamentos aconteceu sem a mensagem da taxa no WhatsApp.</p>
-
-  <h3>Leads de anúncio e leads sem marca de anúncio</h3>
+  <span class="eyebrow">Quem entra em contato</span>
+  <h2>Perfil dos contatos: ponto de partida</h2>
   <div class="tbl"><table>
-    <thead><tr><th>Origem</th><th class="num">Leads</th><th class="num">Responderam</th><th class="num">Receberam horário</th><th class="num">Receberam a taxa</th><th class="num">Taxa paga</th></tr></thead>
+    <thead><tr><th>Origem</th><th class="num">Contatos</th><th class="num">Responderam</th><th class="num">Receberam horário</th><th class="num">Receberam a taxa</th><th class="num">Taxa paga</th></tr></thead>
     <tbody>
-      <tr><td>Anúncio</td><td class="num">39</td><td class="num">20 (51%)</td><td class="num">12</td><td class="num">10</td><td class="num">1</td></tr>
+      <tr><td>Com marca de anúncio</td><td class="num">39</td><td class="num">20 (51%)</td><td class="num">12</td><td class="num">10</td><td class="num">1</td></tr>
       <tr><td>Sem marca de anúncio</td><td class="num">30</td><td class="num">23 (77%)</td><td class="num">10</td><td class="num">8</td><td class="num">4</td></tr>
-      <tr><td>Anúncio principal (<span class="mono">DgLC7lPAVtD</span>)</td><td class="num">24</td><td class="num">12 (50%)</td><td class="num">9</td><td class="num">8</td><td class="num">1</td></tr>
     </tbody>
   </table></div>
-
-  <h3>Quem chega e o que procura</h3>
+  <p class="small">Os contatos com marca de anúncio vêm de campanhas anteriores à nossa entrada. Este é o ponto de partida para comparar quando o tráfego começar. Quem chega sem marca pode vir de indicação, busca ou de um anúncio que não passou a marca.</p>
+  <h3>O que procuram</h3>
   <p>Entre as 40 respostas à pergunta "o que mais te incomoda", os temas mais citados foram:</p>
   <div class="pill-row">
     <span class="pill">Mandíbula e contorno <b>7</b></span><span class="pill">Bigode chinês <b>6</b></span><span class="pill">Harmonização <b>5</b></span><span class="pill">Nariz <b>4</b></span><span class="pill">Toxina botulínica <b>4</b></span><span class="pill">Flacidez <b>4</b></span><span class="pill">Papada <b>3</b></span><span class="pill">Preenchimento <b>3</b></span><span class="pill">Lábios <b>3</b></span><span class="pill">Olheiras <b>3</b></span><span class="pill">Rugas e linhas <b>3</b></span>
   </div>
-  <p class="small">Uma resposta pode citar mais de um tema. Dos 11 leads que informaram a cidade, 7 não são de Chapecó e 4 são.</p>
+  <p class="small">Uma resposta pode citar mais de um tema. Dos 11 contatos que informaram a cidade, 7 não são de Chapecó e 4 são.</p>
 </section>
 
 <section>
-  <span class="eyebrow">Atendimento</span>
-  <h2>O roteiro é claro e é seguido</h2>
-  <p>A equipe segue um roteiro com etapas definidas: boas-vindas, pergunta sobre o que incomoda, pergunta se é a primeira vez, cidade, "podemos iniciar dessa forma?", oferta de horário, consulta de R$ 300 com taxa antecipada de R$ 150, Pix ou cartão, questionário no sistema e confirmação de véspera com endereço.</p>
-  <div class="tbl"><table>
-    <thead><tr><th>Etapa</th><th class="num">Leads que chegaram</th><th>Situação</th></tr></thead>
-    <tbody>
-      <tr><td>Boas-vindas com o nome do lead</td><td class="num">62 de 62</td><td><span class="chip good">Seguido</span><br><span class="small">Em 4 de 60 mensagens a saudação ("Bom dia") não combinava com o horário.</span></td></tr>
-      <tr><td>Pergunta "o que mais te incomoda"</td><td class="num">53 de 62</td><td><span class="chip good">Seguido</span></td></tr>
-      <tr><td>Pergunta sobre a cidade</td><td class="num">12 de 62</td><td><span class="chip warn">Pouco usado</span><br><span class="small">A maioria dos leads que informou a cidade é de fora de Chapecó.</span></td></tr>
-      <tr><td>"Podemos iniciar dessa forma?"</td><td class="num">20 de 62</td><td><span class="chip warn">Irregular</span></td></tr>
-      <tr><td>Oferta de horário</td><td class="num">19 de 62</td><td><span class="chip warn">Irregular</span></td></tr>
-      <tr><td>Valor da consulta e taxa</td><td class="num">16 de 62</td><td><span class="chip crit">Só após o horário</span><br><span class="small">11 de 17 leads que perguntaram o valor não o receberam.</span></td></tr>
-      <tr><td>Questionário no sistema, após o pagamento</td><td class="num">5 enviados</td><td><span class="chip good">Seguido</span></td></tr>
-      <tr><td>Confirmação de véspera</td><td class="num">42 enviadas</td><td><span class="chip good">Seguido</span><br><span class="small">37 confirmaram, 2 cancelaram ou pediram remarcação, 3 não responderam.</span></td></tr>
-      <tr><td>Follow-up de reativação</td><td class="num">23 de 62 leads</td><td><span class="chip warn">Com falhas</span><br><span class="small">23 leads receberam de 1 a 3 mensagens. Em pelo menos 2 casos a mensagem dizia "não tive mais retorno seu" depois de o lead ter respondido.</span></td></tr>
-      <tr><td>Acompanhamento pós-procedimento</td><td class="num">18 enviadas</td><td><span class="chip good">Seguido</span><br><span class="small">13 pacientes responderam (72%).</span></td></tr>
-    </tbody>
-  </table></div>
-  <ul class="list">
-    <li class="finding"><span class="chip warn">Atenção</span><div class="body"><h3>O número comercial também é usado para conversas internas e dados de pacientes</h3><p class="ev">Há conversas pessoais da equipe e troca de fotos clínicas com o nome do paciente entre colegas, no mesmo número que atende os leads. Fotos e dados de saúde pedem um canal próprio, como o sistema da clínica.</p></div></li>
-  </ul>
+  <span class="eyebrow">Volume</span>
+  <h2>Carga de atendimento</h2>
+  <p>Nas conversas individuais foram 2.308 mensagens recebidas e 3.721 enviadas pela clínica. Terça e quarta concentram o movimento.</p>
+  <div class="chart" id="chart">
+    <h3>Mensagens recebidas e enviadas por dia, 23 a 30/11</h3>
+    <svg id="days" viewBox="0 0 640 230" role="img" aria-label="Barras de mensagens recebidas e enviadas por dia"></svg>
+    <div class="legend"><span><i style="background:var(--accent2)"></i>Recebidas</span><span><i style="background:var(--accent)"></i>Enviadas pela clínica</span></div>
+    <span class="small">23/11 começa às 11h50 e 30/11 termina às 11h58. Inclui pacientes, contatos novos e conversas internas. Passe o mouse para ver os valores.</span>
+    <div class="tip" id="tip" hidden></div>
+  </div>
+  <h3>Contatos novos por dia</h3>
+  <div class="pill-row">
+    <span class="pill">Seg 23/11 <b>5</b></span><span class="pill">Ter 24/11 <b>9</b></span><span class="pill">Qua 25/11 <b>6</b></span><span class="pill">Qui 26/11 <b>15</b></span><span class="pill">Sex 27/11 <b>9</b></span><span class="pill">Sáb 28/11 <b>10</b></span><span class="pill">Dom 29/11 <b>10</b></span><span class="pill">Seg 30/11 (até 11h58) <b>5</b></span>
+  </div>
 </section>
 
 <section>
-  <span class="eyebrow">Próximos passos</span>
-  <h2>O que melhorar, por prioridade</h2>
+  <span class="eyebrow">Prioridades</span>
+  <h2>O que corrigir antes de investir em tráfego</h2>
+  <p>Hoje, de cada 100 pessoas que chamam, 7 pagam a taxa. Trazer mais contatos sem corrigir o caminho aumenta o volume que se perde nas mesmas etapas. A ordem abaixo começa pelo que mais contatos custa.</p>
   <div class="two">
     <div class="card">
-      <span class="chip crit" style="align-self:flex-start">Esta semana</span>
+      <span class="chip crit" style="align-self:flex-start">Primeiro</span>
       <ol>
-        <li><b>Dizer o valor da consulta quando o lead perguntar</b>, antes de oferecer o horário: "A avaliação com a Dra. Ceane é R$ 300, e você garante o horário com R$ 150." Hoje 11 de 17 leads que perguntaram ficaram sem resposta.</li>
-        <li><b>Explicar a taxa com as regras já na primeira mensagem</b>: ela é abatida da consulta e há remarcação até 24 h antes. É a dúvida que apareceu nas conversas ("perco a taxa?").</li>
-        <li><b>Resposta automática fora do expediente</b>, com horário de atendimento e duas perguntas ("Qual sua cidade?" e "O que mais incomoda?"). No domingo 10 leads esperaram até segunda.</li>
-        <li><b>Ajustar o follow-up ao que aconteceu na conversa.</b> Se o lead respondeu, retomar o assunto dele em vez de "não tive mais retorno seu".</li>
-        <li><b>Saudação por horário</b> ("Bom dia", "Boa tarde", "Boa noite") conforme a hora do envio.</li>
+        <li><b>Dizer o valor quando o contato perguntar</b>, antes do horário: "A avaliação com a Dra. Ceane é R$ 300, e você garante o horário com R$ 150." Hoje 11 de 17 ficam sem resposta.</li>
+        <li><b>Explicar a taxa com as regras na mesma mensagem</b>: ela entra no valor da consulta e há remarcação até 24 h antes. Incluir o link de cartão junto com o Pix.</li>
+        <li><b>Resposta automática fora do expediente</b>, com horário de atendimento e duas perguntas (cidade e queixa). Domingo foram 10 contatos sem resposta até segunda.</li>
+        <li><b>Oferecer horário em todo contato que responde</b> à primeira pergunta. Hoje 22 respondem e não recebem horário.</li>
       </ol>
     </div>
     <div class="card">
-      <span class="chip warn" style="align-self:flex-start">Este mês</span>
-      <ol start="6">
-        <li><b>Perguntar a cidade logo no início</b> e oferecer a avaliação online para quem mora fora de Chapecó.</li>
-        <li><b>Facilitar o pagamento da taxa</b>: Pix e link de cartão na mesma mensagem, para tirar o passo "qual opção fica melhor para você?".</li>
-        <li><b>Acompanhar a conversão por origem.</b> Etiquetar no WhatsApp quem veio de anúncio e comparar com os demais a cada 15 dias. Hoje o principal anúncio trouxe 24 leads e 1 pagamento.</li>
+      <span class="chip warn" style="align-self:flex-start">Em seguida</span>
+      <ol start="5">
+        <li><b>Perguntar a cidade logo no início</b> e oferecer a avaliação online a quem mora fora de Chapecó.</li>
+        <li><b>Follow-up que retoma o assunto do contato</b>, em 2 ou 3 variações por motivo, com limite de 3 envios. Começar pelos 41 contatos parados.</li>
+        <li><b>Saudação por horário</b> (bom dia, boa tarde, boa noite).</li>
         <li><b>Separar os canais internos.</b> Conversas da equipe e fotos clínicas em outro número ou no sistema da clínica.</li>
-        <li><b>Padronizar a mensagem de reativação</b> em 2 ou 3 variações por motivo (não respondeu, pensando, sem horário) e limitar a 3 envios.</li>
       </ol>
     </div>
   </div>
+  <h3>Indicadores para acompanhar a cada 15 dias</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Indicador</th><th class="num">Ponto de partida (23 a 30/11)</th></tr></thead>
+    <tbody>
+      <tr><td>Contatos que respondem à 1ª pergunta</td><td class="num">64%</td></tr>
+      <tr><td>Contatos que recebem horário</td><td class="num">32%</td></tr>
+      <tr><td>Contatos que pagam a taxa</td><td class="num">7%</td></tr>
+      <tr><td>Perguntas de valor que recebem resposta</td><td class="num">35% (6 de 17)</td></tr>
+      <tr><td>1ª resposta fora do expediente (mediana)</td><td class="num">12,5 h</td></tr>
+      <tr><td>1ª resposta no expediente (mediana)</td><td class="num">4,7 min</td></tr>
+      <tr><td>Confirmação de véspera</td><td class="num">88% (37 de 42)</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <section>
@@ -223,11 +294,11 @@ td.num,th.num{text-align:right;white-space:nowrap}
   <h2>Como os números foram obtidos</h2>
   <div class="card">
     <ul>
-      <li>As mensagens foram extraídas pela API Uazapi do número comercial. A análise cobre de 23/11 às 11h50 a 30/11 às 11h58. Foram 306 conversas com mensagens (294 individuais e 12 grupos) e 6.029 mensagens nas conversas individuais.</li>
-      <li>"Lead novo" é a conversa que recebeu a mensagem de boas-vindas ou que traz a marca de anúncio do WhatsApp. Contatos de fornecedores foram excluídos.</li>
-      <li>"Resposta humana" ignora a mensagem automática e os registros de ligação. Conversas internas e grupos ficam fora das métricas de lead.</li>
+      <li>As mensagens foram extraídas do número comercial. A análise cobre de 23/11 às 11h50 a 30/11 às 11h58: 306 conversas (294 individuais e 12 grupos) e 6.029 mensagens nas conversas individuais.</li>
+      <li>"Contato novo" é a conversa que recebeu a mensagem de boas-vindas ou que traz a marca de anúncio do WhatsApp. Fornecedores foram excluídos. Conversas internas e grupos ficam fora das métricas.</li>
+      <li>"Resposta humana" ignora a mensagem automática e os registros de ligação.</li>
       <li>As etapas do funil e do roteiro são identificadas por trechos dos textos padrão da clínica. As contagens são aproximadas.</li>
-      <li>Áudios, imagens e PDFs não foram abertos. Duas conversas (uma individual e um grupo) foram truncadas em 400 mensagens pelo limite da API.</li>
+      <li>Agendamentos feitos por ligação, presencialmente ou em outro canal não aparecem. Áudios, imagens e PDFs não foram abertos.</li>
     </ul>
   </div>
 </section>
@@ -259,7 +330,7 @@ td.num,th.num{text-align:right;white-space:nowrap}
   });
   svg.addEventListener('mouseleave',function(){tip.hidden=true;});
 
-  var f=[["Leads novos",69],["Responderam à 1ª pergunta",44],["Receberam proposta de horário",22],["Receberam o valor e a taxa",18],["Taxa paga",5]];
+  var f=[["Contatos novos",69],["Responderam à 1ª pergunta",44],["Receberam proposta de horário",22],["Receberam o valor e a taxa",18],["Taxa paga",5]];
   document.getElementById('funnel').innerHTML=f.map(function(r){return '<div class="frow"><span>'+r[0]+'</span><div class="fbar"><b style="width:'+(r[1]/69*100)+'%"></b></div><span class="mono" style="text-align:right">'+r[1]+'</span></div>';}).join('');
 })();
 </script>

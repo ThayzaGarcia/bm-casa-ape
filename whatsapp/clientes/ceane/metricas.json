@@ -1,0 +1,285 @@
+{
+  "chats_com_msgs": 306,
+  "individuais": 294,
+  "grupos": 12,
+  "leads": 69,
+  "leads_anuncio": 39,
+  "leads_organicos": 30,
+  "leads_por_dia": [
+    [
+      "23/11",
+      5
+    ],
+    [
+      "24/11",
+      9
+    ],
+    [
+      "25/11",
+      6
+    ],
+    [
+      "26/11",
+      15
+    ],
+    [
+      "27/11",
+      9
+    ],
+    [
+      "28/11",
+      10
+    ],
+    [
+      "29/11",
+      10
+    ],
+    [
+      "30/11",
+      5
+    ]
+  ],
+  "origem_anuncios": [
+    [
+      "DgLC7lPAVtD/",
+      25
+    ],
+    [
+      "https://fb.me/6HBLCzwy7",
+      7
+    ],
+    [
+      "DgLyhxMAN3W/",
+      3
+    ],
+    [
+      "DgLC6hDAfIy/",
+      2
+    ],
+    [
+      "DawjjEbgiKV/",
+      1
+    ],
+    [
+      "https://fb.me/8LmIiJOgK",
+      1
+    ],
+    [
+      "DgLvqWvAb8N/",
+      1
+    ]
+  ],
+  "envios_humanos_por_dia_semana": {
+    "0": 711,
+    "1": 806,
+    "2": 692,
+    "3": 520,
+    "4": 603,
+    "5": 325,
+    "6": 0
+  },
+  "envios_humanos_por_hora": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 1,
+    "9": 448,
+    "10": 503,
+    "11": 564,
+    "12": 227,
+    "13": 356,
+    "14": 510,
+    "15": 349,
+    "16": 260,
+    "17": 181,
+    "18": 184,
+    "19": 74,
+    "20": 0,
+    "21": 0,
+    "22": 0,
+    "23": 0
+  },
+  "resp": {
+    "n": 68,
+    "sem_resposta": 1,
+    "mediana_min": 45.1,
+    "mediana_expediente_min": 4.7,
+    "mediana_fora_min": 748.6,
+    "faixas": {
+      "ate_5min": 22,
+      "ate_1h": 13,
+      "1_a_12h": 14,
+      "12_a_24h": 14,
+      "mais_24h": 5
+    },
+    "leads_fora_do_expediente": 29
+  },
+  "funil": {
+    "leads": 69,
+    "responderam_qualificacao": 44,
+    "receberam_horario": 22,
+    "receberam_valor_e_taxa": 18,
+    "pagaram_taxa": 5,
+    "questionario_enviado": 5
+  },
+  "onde_param": {
+    "recebeu a taxa e não pagou": 14,
+    "recebeu horário, não chegou à taxa": 9,
+    "não respondeu à qualificação": 22,
+    "respondeu, não recebeu horário": 21,
+    "_pagou": 5
+  },
+  "apos_taxa_sem_pagamento": {
+    "outras respostas": 3,
+    "vai pensar / retorna depois": 4,
+    "sem resposta": 5,
+    "dúvida/objeção sobre a taxa (sinal)": 1,
+    "audio ou sem resposta": 1
+  },
+  "leads_com_boas_vindas": 62,
+  "roteiro_aderencia": {
+    "qualifica": 53,
+    "cidade": 12,
+    "iniciar": 20,
+    "horario": 19,
+    "valor_consulta": 16,
+    "taxa": 16,
+    "pos_pagamento": 1,
+    "questionario": 5
+  },
+  "leads_boas_vindas_ja_com_nome_na_msg": 0,
+  "perguntaram_valor": {
+    "leads": 17,
+    "receberam_valor_depois": 6,
+    "nunca_receberam": 11
+  },
+  "mensagens_de_reativacao_por_lead": {
+    "0": 39,
+    "1": 3,
+    "2": 11,
+    "3": 9
+  },
+  "momento_agendamento": {
+    "leads_com_horario_ofertado": 22,
+    "min_ate_horario_mediana": 709.4,
+    "min_ate_horario_mediana_contato_no_expediente": 61.4,
+    "n_horario_contato_no_expediente": 16,
+    "horario_no_mesmo_dia": 12,
+    "min_horario_ate_taxa_mediana": 16.6,
+    "n_taxa": 12,
+    "min_taxa_ate_comprovante_mediana": 18.9,
+    "n_comprovante": 2,
+    "horas_contato_ate_comprovante_mediana": 15.2,
+    "antecedencia_dias_do_primeiro_horario": {
+      "n": 16,
+      "mediana": 4.0,
+      "ate_2_dias": 5,
+      "3_a_7": 9,
+      "mais_7": 2
+    }
+  },
+  "funil_leads_maduros_48h": {
+    "leads": 47,
+    "resp": 32,
+    "hor": 18,
+    "taxa": 15,
+    "pago": 3
+  },
+  "situacao_dos_leads_no_fim_da_janela": {
+    "parado (sem atividade do lead há mais de 48 h)": 41,
+    "taxa paga": 5,
+    "em andamento (atividade nas últimas 48 h)": 23
+  },
+  "leads_com_ligacao": 2,
+  "confirmacoes_vespera": {
+    "enviadas": 42,
+    "confirmou": 37,
+    "cancelou ou pediu remarcação": 2,
+    "sem resposta (nas 8 msgs seguintes)": 3
+  },
+  "confirmados_pela_clinica": 59,
+  "reativacao": {
+    "reativ1": {
+      "enviadas": 38,
+      "responderam": 17
+    },
+    "reativ2": {
+      "enviadas": 40,
+      "responderam": 19
+    },
+    "pos_proced": {
+      "enviadas": 18,
+      "responderam": 13
+    }
+  },
+  "msgs_por_dia_(cliente,clinica)": [
+    [
+      "23/11",
+      [
+        269,
+        369
+      ]
+    ],
+    [
+      "24/11",
+      [
+        489,
+        812
+      ]
+    ],
+    [
+      "25/11",
+      [
+        472,
+        710
+      ]
+    ],
+    [
+      "26/11",
+      [
+        313,
+        534
+      ]
+    ],
+    [
+      "27/11",
+      [
+        376,
+        611
+      ]
+    ],
+    [
+      "28/11",
+      [
+        160,
+        334
+      ]
+    ],
+    [
+      "29/11",
+      [
+        23,
+        0
+      ]
+    ],
+    [
+      "30/11",
+      [
+        206,
+        351
+      ]
+    ]
+  ],
+  "msgs_totais_individuais": {
+    "cliente": 2308,
+    "clinica": 3721
+  },
+  "ligacoes": [],
+  "audios_enviados_pela_clinica": 71,
+  "conversas_so_da_clinica": 57
+}
