@@ -1,0 +1,265 @@
+<title>Instituto Ceane Baggio · Atendimento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f8f5f6; --surface:#ffffff; --ink:#2a1f26; --ink2:#5a4a53; --muted:#82727b; --line:#e6dde1;
+  --accent:#8c3b63; --accent-soft:#f3e4ec; --accent2:#d6a6bd;
+  --crit:#b42318; --crit-soft:#fbe7e5; --warn:#9a5b06; --warn-soft:#fbf0dc; --good:#2f7d4f; --good-soft:#e2f2e7;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#181216; --surface:#221a1f; --ink:#f0e6eb; --ink2:#c7b6bf; --muted:#9b8993; --line:#3a2d34;
+    --accent:#e592b9; --accent-soft:#3a2230; --accent2:#7d4963;
+    --crit:#f2877c; --crit-soft:#3a1c19; --warn:#e7b056; --warn-soft:#352a14; --good:#7cc99a; --good-soft:#18301f;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#181216; --surface:#221a1f; --ink:#f0e6eb; --ink2:#c7b6bf; --muted:#9b8993; --line:#3a2d34;
+  --accent:#e592b9; --accent-soft:#3a2230; --accent2:#7d4963;
+  --crit:#f2877c; --crit-soft:#3a1c19; --warn:#e7b056; --warn-soft:#352a14; --good:#7cc99a; --good-soft:#18301f;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15.5px;line-height:1.55;padding-inline:16px;padding-block:32px 64px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(28px,4.5vw,40px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:23px;font-weight:650}
+h3{font-size:16.5px;font-weight:650}
+p{margin:0;max-width:68ch}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+section{display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-direction:column;gap:12px;border-bottom:1px solid var(--line);padding-bottom:28px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--ink2);font-size:13.5px}
+.lead{font-size:17px;color:var(--ink2)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.tile .v{font-family:"IBM Plex Mono",monospace;font-size:28px;font-weight:500;font-variant-numeric:tabular-nums}
+.tile .l{font-size:13px;color:var(--ink2);line-height:1.35}
+.list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.finding{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}
+.finding .body{display:flex;flex-direction:column;gap:6px}
+.finding .ev{font-size:13.5px;color:var(--ink2)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.crit{color:var(--crit);background:var(--crit-soft)}
+.warn{color:var(--warn);background:var(--warn-soft)}
+.good{color:var(--good);background:var(--good-soft)}
+.info{color:var(--accent);background:var(--accent-soft)}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;position:relative}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:10px}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:5px 8px;border-radius:6px;white-space:nowrap}
+.funnel{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.frow{display:grid;grid-template-columns:minmax(150px,250px) 1fr 44px;gap:12px;align-items:center;font-size:14px}
+.fbar{height:18px;background:var(--accent-soft);border-radius:4px;overflow:hidden}
+.fbar b{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.card ul,.card ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:13px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:3px 10px}
+.pill b{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--accent)}
+.small{font-size:13px;color:var(--muted)}
+@media (max-width:560px){ .finding{grid-template-columns:1fr} .frow{grid-template-columns:1fr 44px} .frow span:first-child{grid-column:1/-1} }
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Instituto Ceane Baggio · Dra. Ceane · Chapecó/SC</span>
+  <h1>Atendimento no WhatsApp: de onde vêm os leads e onde eles param</h1>
+  <p class="lead">Análise das conversas do número <span class="mono">+55 49 9999-5877</span>: velocidade de resposta, funil até o pagamento da taxa de agendamento, uso do roteiro e oportunidades.</p>
+  <div class="meta">
+    <span>Período: <span class="mono">23/11 às 11h50 → 30/11 às 11h58</span> (horário de Brasília)</span>
+    <span>Fonte: WhatsApp comercial, 294 conversas individuais</span>
+    <span>Pacientes não identificados</span>
+  </div>
+</header>
+
+<section>
+  <span class="eyebrow">Resumo</span>
+  <h2>O essencial</h2>
+  <div class="tiles">
+    <div class="tile"><span class="v">69</span><span class="l">leads novos em 7 dias: 39 de anúncio e 30 sem marca de anúncio</span></div>
+    <div class="tile"><span class="v">4,7 min</span><span class="l">mediana da 1ª resposta dentro do expediente</span></div>
+    <div class="tile"><span class="v">12,5 h</span><span class="l">mediana da 1ª resposta quando o lead chega fora do expediente (29 leads, 42%)</span></div>
+    <div class="tile"><span class="v">5</span><span class="l">taxas de agendamento pagas, 7% dos leads</span></div>
+    <div class="tile"><span class="v">88%</span><span class="l">das confirmações de véspera foram respondidas com "confirmado" (37 de 42)</span></div>
+    <div class="tile"><span class="v">~50%</span><span class="l">respondem às mensagens de follow-up (17 de 38 e 19 de 40)</span></div>
+  </div>
+  <ol class="list" style="padding-left:0">
+    <li class="finding"><span class="chip crit">Oportunidade</span><div class="body"><h3>65% dos leads que perguntaram o valor da consulta não receberam o valor</h3><p class="ev">17 leads perguntaram "quanto custa" ou "a avaliação é paga?". Só 6 receberam o valor depois. O roteiro apresenta o preço (R$ 300, com taxa antecipada de R$ 150) apenas depois de oferecer o horário, e quem pergunta antes costuma receber a mensagem de reativação em vez da resposta.</p></div></li>
+    <li class="finding"><span class="chip crit">Oportunidade</span><div class="body"><h3>A taxa de agendamento é o ponto em que o lead trava</h3><p class="ev">18 leads receberam o valor e a taxa, e 4 deles pagaram. Entre os que não pagaram, 5 não responderam, 4 disseram que vão pensar, e um perguntou "se eu não puder comparecer, perco a taxa?" Outra lead respondeu "não trabalho com sinal".</p></div></li>
+    <li class="finding"><span class="chip warn">Atenção</span><div class="body"><h3>Fora do expediente o lead espera até 12 horas</h3><p class="ev">10 leads chegaram no domingo e a clínica não enviou nenhuma mensagem nesse dia. A mediana de espera fora do expediente é de 12,5 h, e 19 leads esperaram mais de 12 h pela primeira resposta.</p></div></li>
+    <li class="finding"><span class="chip warn">Atenção</span><div class="body"><h3>Leads de anúncio engajam e pagam menos que os demais</h3><p class="ev">Entre os 39 leads de anúncio, 51% responderam à primeira pergunta e 1 pagou a taxa. Entre os 30 sem marca de anúncio, 77% responderam e 4 pagaram. A amostra é de 7 dias e os leads mais recentes ainda estão no funil, mas a diferença merece acompanhamento.</p></div></li>
+    <li class="finding"><span class="chip good">Positivo</span><div class="body"><h3>Resposta rápida, follow-up e confirmação de véspera funcionam</h3><p class="ev">Dentro do expediente, metade dos leads recebe a primeira resposta em até 5 minutos. O follow-up traz resposta de cerca de metade dos leads e a confirmação de véspera tem 88% de confirmação.</p></div></li>
+  </ol>
+</section>
+
+<section>
+  <span class="eyebrow">Volume</span>
+  <h2>Mensagens por dia</h2>
+  <p>Nas conversas individuais foram 2.308 mensagens recebidas e 3.721 enviadas pela clínica. Terça e quarta concentram o movimento. O domingo quase não tem atendimento.</p>
+  <div class="chart" id="chart">
+    <h3>Mensagens recebidas e enviadas por dia, 23 a 30/11</h3>
+    <svg id="days" viewBox="0 0 640 230" role="img" aria-label="Barras de mensagens recebidas e enviadas por dia"></svg>
+    <div class="legend"><span><i style="background:var(--accent2)"></i>Recebidas</span><span><i style="background:var(--accent)"></i>Enviadas pela clínica</span></div>
+    <span class="small">23/11 começa às 11h50 e 30/11 termina às 11h58. Inclui pacientes, leads e conversas internas. Passe o mouse para ver os valores.</span>
+    <div class="tip" id="tip" hidden></div>
+  </div>
+  <h3>Leads novos por dia</h3>
+  <div class="pill-row">
+    <span class="pill">Seg 23/11 <b>5</b></span><span class="pill">Ter 24/11 <b>9</b></span><span class="pill">Qua 25/11 <b>6</b></span><span class="pill">Qui 26/11 <b>15</b></span><span class="pill">Sex 27/11 <b>9</b></span><span class="pill">Sáb 28/11 <b>10</b></span><span class="pill">Dom 29/11 <b>10</b></span><span class="pill">Seg 30/11 (até 11h58) <b>5</b></span>
+  </div>
+  <p class="small">Lead novo é a conversa que recebeu a mensagem de boas-vindas ou que chegou por anúncio. O anúncio do Instagram terminado em <span class="mono">DgLC7lPAVtD</span> trouxe 24 dos 39 leads de anúncio. Quem chega sem marca de anúncio pode vir de indicação, busca ou de um anúncio que não passou a marca.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Velocidade de resposta</span>
+  <h2>Rápida no expediente, lenta fora dele</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Tempo até a 1ª resposta humana</th><th class="num">Leads</th><th class="num">Participação</th></tr></thead>
+    <tbody>
+      <tr><td>Até 5 minutos</td><td class="num">22</td><td class="num">32%</td></tr>
+      <tr><td>5 a 60 minutos</td><td class="num">13</td><td class="num">19%</td></tr>
+      <tr><td>1 a 12 horas</td><td class="num">14</td><td class="num">21%</td></tr>
+      <tr><td>12 a 24 horas</td><td class="num">14</td><td class="num">21%</td></tr>
+      <tr><td>Mais de 24 horas</td><td class="num">5</td><td class="num">7%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">68 leads com resposta. O expediente observado nos envios da equipe é de segunda a sexta, das 9h às 20h, e sábado das 9h às 15h. Domingo não há envios.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Funil</span>
+  <h2>Do primeiro contato à taxa paga</h2>
+  <div class="funnel" id="funnel"></div>
+  <p class="small">Contagem aproximada por palavras-chave. "Taxa paga" é a conversa em que o lead enviou comprovante depois da mensagem da taxa ou em que a clínica enviou o questionário pré-consulta. Um dos 5 pagamentos aconteceu sem a mensagem da taxa no WhatsApp.</p>
+
+  <h3>Leads de anúncio e leads sem marca de anúncio</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Origem</th><th class="num">Leads</th><th class="num">Responderam</th><th class="num">Receberam horário</th><th class="num">Receberam a taxa</th><th class="num">Taxa paga</th></tr></thead>
+    <tbody>
+      <tr><td>Anúncio</td><td class="num">39</td><td class="num">20 (51%)</td><td class="num">12</td><td class="num">10</td><td class="num">1</td></tr>
+      <tr><td>Sem marca de anúncio</td><td class="num">30</td><td class="num">23 (77%)</td><td class="num">10</td><td class="num">8</td><td class="num">4</td></tr>
+      <tr><td>Anúncio principal (<span class="mono">DgLC7lPAVtD</span>)</td><td class="num">24</td><td class="num">12 (50%)</td><td class="num">9</td><td class="num">8</td><td class="num">1</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Quem chega e o que procura</h3>
+  <p>Entre as 40 respostas à pergunta "o que mais te incomoda", os temas mais citados foram:</p>
+  <div class="pill-row">
+    <span class="pill">Mandíbula e contorno <b>7</b></span><span class="pill">Bigode chinês <b>6</b></span><span class="pill">Harmonização <b>5</b></span><span class="pill">Nariz <b>4</b></span><span class="pill">Toxina botulínica <b>4</b></span><span class="pill">Flacidez <b>4</b></span><span class="pill">Papada <b>3</b></span><span class="pill">Preenchimento <b>3</b></span><span class="pill">Lábios <b>3</b></span><span class="pill">Olheiras <b>3</b></span><span class="pill">Rugas e linhas <b>3</b></span>
+  </div>
+  <p class="small">Uma resposta pode citar mais de um tema. Dos 11 leads que informaram a cidade, 7 não são de Chapecó e 4 são.</p>
+</section>
+
+<section>
+  <span class="eyebrow">Atendimento</span>
+  <h2>O roteiro é claro e é seguido</h2>
+  <p>A equipe segue um roteiro com etapas definidas: boas-vindas, pergunta sobre o que incomoda, pergunta se é a primeira vez, cidade, "podemos iniciar dessa forma?", oferta de horário, consulta de R$ 300 com taxa antecipada de R$ 150, Pix ou cartão, questionário no sistema e confirmação de véspera com endereço.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Etapa</th><th class="num">Leads que chegaram</th><th>Situação</th></tr></thead>
+    <tbody>
+      <tr><td>Boas-vindas com o nome do lead</td><td class="num">62 de 62</td><td><span class="chip good">Seguido</span><br><span class="small">Em 4 de 60 mensagens a saudação ("Bom dia") não combinava com o horário.</span></td></tr>
+      <tr><td>Pergunta "o que mais te incomoda"</td><td class="num">53 de 62</td><td><span class="chip good">Seguido</span></td></tr>
+      <tr><td>Pergunta sobre a cidade</td><td class="num">12 de 62</td><td><span class="chip warn">Pouco usado</span><br><span class="small">A maioria dos leads que informou a cidade é de fora de Chapecó.</span></td></tr>
+      <tr><td>"Podemos iniciar dessa forma?"</td><td class="num">20 de 62</td><td><span class="chip warn">Irregular</span></td></tr>
+      <tr><td>Oferta de horário</td><td class="num">19 de 62</td><td><span class="chip warn">Irregular</span></td></tr>
+      <tr><td>Valor da consulta e taxa</td><td class="num">16 de 62</td><td><span class="chip crit">Só após o horário</span><br><span class="small">11 de 17 leads que perguntaram o valor não o receberam.</span></td></tr>
+      <tr><td>Questionário no sistema, após o pagamento</td><td class="num">5 enviados</td><td><span class="chip good">Seguido</span></td></tr>
+      <tr><td>Confirmação de véspera</td><td class="num">42 enviadas</td><td><span class="chip good">Seguido</span><br><span class="small">37 confirmaram, 2 cancelaram ou pediram remarcação, 3 não responderam.</span></td></tr>
+      <tr><td>Follow-up de reativação</td><td class="num">23 de 62 leads</td><td><span class="chip warn">Com falhas</span><br><span class="small">23 leads receberam de 1 a 3 mensagens. Em pelo menos 2 casos a mensagem dizia "não tive mais retorno seu" depois de o lead ter respondido.</span></td></tr>
+      <tr><td>Acompanhamento pós-procedimento</td><td class="num">18 enviadas</td><td><span class="chip good">Seguido</span><br><span class="small">13 pacientes responderam (72%).</span></td></tr>
+    </tbody>
+  </table></div>
+  <ul class="list">
+    <li class="finding"><span class="chip warn">Atenção</span><div class="body"><h3>O número comercial também é usado para conversas internas e dados de pacientes</h3><p class="ev">Há conversas pessoais da equipe e troca de fotos clínicas com o nome do paciente entre colegas, no mesmo número que atende os leads. Fotos e dados de saúde pedem um canal próprio, como o sistema da clínica.</p></div></li>
+  </ul>
+</section>
+
+<section>
+  <span class="eyebrow">Próximos passos</span>
+  <h2>O que melhorar, por prioridade</h2>
+  <div class="two">
+    <div class="card">
+      <span class="chip crit" style="align-self:flex-start">Esta semana</span>
+      <ol>
+        <li><b>Dizer o valor da consulta quando o lead perguntar</b>, antes de oferecer o horário: "A avaliação com a Dra. Ceane é R$ 300, e você garante o horário com R$ 150." Hoje 11 de 17 leads que perguntaram ficaram sem resposta.</li>
+        <li><b>Explicar a taxa com as regras já na primeira mensagem</b>: ela é abatida da consulta e há remarcação até 24 h antes. É a dúvida que apareceu nas conversas ("perco a taxa?").</li>
+        <li><b>Resposta automática fora do expediente</b>, com horário de atendimento e duas perguntas ("Qual sua cidade?" e "O que mais incomoda?"). No domingo 10 leads esperaram até segunda.</li>
+        <li><b>Ajustar o follow-up ao que aconteceu na conversa.</b> Se o lead respondeu, retomar o assunto dele em vez de "não tive mais retorno seu".</li>
+        <li><b>Saudação por horário</b> ("Bom dia", "Boa tarde", "Boa noite") conforme a hora do envio.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <span class="chip warn" style="align-self:flex-start">Este mês</span>
+      <ol start="6">
+        <li><b>Perguntar a cidade logo no início</b> e oferecer a avaliação online para quem mora fora de Chapecó.</li>
+        <li><b>Facilitar o pagamento da taxa</b>: Pix e link de cartão na mesma mensagem, para tirar o passo "qual opção fica melhor para você?".</li>
+        <li><b>Acompanhar a conversão por origem.</b> Etiquetar no WhatsApp quem veio de anúncio e comparar com os demais a cada 15 dias. Hoje o principal anúncio trouxe 24 leads e 1 pagamento.</li>
+        <li><b>Separar os canais internos.</b> Conversas da equipe e fotos clínicas em outro número ou no sistema da clínica.</li>
+        <li><b>Padronizar a mensagem de reativação</b> em 2 ou 3 variações por motivo (não respondeu, pensando, sem horário) e limitar a 3 envios.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Método</span>
+  <h2>Como os números foram obtidos</h2>
+  <div class="card">
+    <ul>
+      <li>As mensagens foram extraídas pela API Uazapi do número comercial. A análise cobre de 23/11 às 11h50 a 30/11 às 11h58. Foram 306 conversas com mensagens (294 individuais e 12 grupos) e 6.029 mensagens nas conversas individuais.</li>
+      <li>"Lead novo" é a conversa que recebeu a mensagem de boas-vindas ou que traz a marca de anúncio do WhatsApp. Contatos de fornecedores foram excluídos.</li>
+      <li>"Resposta humana" ignora a mensagem automática e os registros de ligação. Conversas internas e grupos ficam fora das métricas de lead.</li>
+      <li>As etapas do funil e do roteiro são identificadas por trechos dos textos padrão da clínica. As contagens são aproximadas.</li>
+      <li>Áudios, imagens e PDFs não foram abertos. Duas conversas (uma individual e um grupo) foram truncadas em 400 mensagens pelo limite da API.</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var days=[["23/11",269,369],["24/11",489,812],["25/11",472,710],["26/11",313,534],["27/11",376,611],["28/11",160,334],["29/11",23,0],["30/11",206,351]];
+  var svg=document.getElementById('days'), tip=document.getElementById('tip'), box=document.getElementById('chart');
+  var W=640,H=230,L=38,R=8,T=10,B=26,max=900,gw=(W-L-R)/days.length,bw=gw*0.34;
+  function y(v){return T+(H-T-B)*(1-v/max);}
+  var s='';
+  [0,300,600,900].forEach(function(v){s+='<line class="grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="'+(L-6)+'" y="'+(y(v)+3)+'" text-anchor="end">'+v+'</text>';});
+  function bar(x,v,fill){ if(v<=0) return ''; var top=y(v),base=H-B,r=Math.min(4,(base-top)/2,bw/2);
+    return '<path d="M'+x+','+base+' V'+(top+r)+' Q'+x+','+top+' '+(x+r)+','+top+' H'+(x+bw-r)+' Q'+(x+bw)+','+top+' '+(x+bw)+','+(top+r)+' V'+base+' Z" fill="var('+fill+')"/>';}
+  days.forEach(function(d,i){
+    var gx=L+i*gw, x1=gx+gw*0.12, x2=x1+bw+3;
+    s+=bar(x1,d[1],'--accent2')+bar(x2,d[2],'--accent');
+    s+='<text x="'+(gx+gw/2)+'" y="'+(H-8)+'" text-anchor="middle">'+d[0]+'</text>';
+    s+='<rect x="'+gx+'" y="'+T+'" width="'+gw+'" height="'+(H-T-B)+'" fill="transparent" data-i="'+i+'"/>';
+  });
+  svg.innerHTML=s;
+  svg.addEventListener('mousemove',function(e){
+    var t=e.target; if(!t.dataset||t.dataset.i===undefined){tip.hidden=true;return;}
+    var d=days[+t.dataset.i]; tip.textContent=d[0]+' · recebidas '+d[1]+' · enviadas '+d[2];
+    var b=box.getBoundingClientRect(); tip.hidden=false;
+    tip.style.left=Math.min(e.clientX-b.left+12,b.width-230)+'px'; tip.style.top=(e.clientY-b.top-34)+'px';
+  });
+  svg.addEventListener('mouseleave',function(){tip.hidden=true;});
+
+  var f=[["Leads novos",69],["Responderam à 1ª pergunta",44],["Receberam proposta de horário",22],["Receberam o valor e a taxa",18],["Taxa paga",5]];
+  document.getElementById('funnel').innerHTML=f.map(function(r){return '<div class="frow"><span>'+r[0]+'</span><div class="fbar"><b style="width:'+(r[1]/69*100)+'%"></b></div><span class="mono" style="text-align:right">'+r[1]+'</span></div>';}).join('');
+})();
+</script>
