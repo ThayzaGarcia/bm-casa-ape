@@ -62,6 +62,23 @@ def listar_mensagens(chatid, desde_ms):
     return [m for m in msgs if ts_ms(m.get("messageTimestamp")) >= desde_ms]
 
 
+def listar_mensagens_global(desde_ms):
+    """Fallback quando /chat/find vem vazio: pagina /message/find sem chatid e agrupa por chat."""
+    msgs, offset = [], 0
+    while True:
+        r = api("POST", "/message/find", {"limit": 200, "offset": offset})
+        lote = r.get("messages", [])
+        if not lote:
+            break
+        msgs += lote
+        if min(ts_ms(m.get("messageTimestamp")) for m in lote) < desde_ms or not r.get("hasMore", True):
+            break
+        offset += len(lote)
+        print(f"  ... {len(msgs)} mensagens", flush=True)
+        time.sleep(0.2)
+    return [m for m in msgs if ts_ms(m.get("messageTimestamp")) >= desde_ms]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dias", type=int, default=7)
@@ -85,13 +102,23 @@ def main():
 
     chats = listar_chats(desde_ms)
     print(f"{len(chats)} chats com atividade desde {desde:%d/%m/%Y}")
+    if not chats:
+        por_chat = {}
+        for m in listar_mensagens_global(desde_ms):
+            por_chat.setdefault(m.get("chatid"), []).append(m)
+        print(f"modo global: {len(por_chat)} chats a partir das mensagens")
+        chats = [{"wa_chatid": cid, "wa_isGroup": cid.endswith("@g.us"),
+                  "wa_lastMsgTimestamp": max(ts_ms(x.get("messageTimestamp")) for x in ms)} for cid, ms in por_chat.items()]
+        cache = por_chat
+    else:
+        cache = None
     for c in chats:
         cid = c.get("wa_chatid") or c.get("id")
         db.execute("INSERT OR REPLACE INTO chats VALUES (?,?,?,?,?)", (
             cid, c.get("wa_contactName") or c.get("wa_name") or c.get("name"),
             int(bool(c.get("wa_isGroup"))), ts_ms(c.get("wa_lastMsgTimestamp")),
             json.dumps(c, ensure_ascii=False)))
-        msgs = listar_mensagens(cid, desde_ms)
+        msgs = cache[cid] if cache is not None else listar_mensagens(cid, desde_ms)
         (bruto / f"{cid.replace('@', '_')}.json").write_text(json.dumps(msgs, ensure_ascii=False, indent=2))
         for m in msgs:
             t = ts_ms(m.get("messageTimestamp"))
