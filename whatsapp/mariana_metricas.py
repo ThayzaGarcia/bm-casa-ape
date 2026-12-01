@@ -213,6 +213,85 @@ for m in ind.values():
 res["apos_fotos_de_resultado"] = {"enviadas": f_env, "responderam": f_resp}
 res["conversas_truncadas_400"] = sum(1 for m in ch.values() if len(m) >= 400)
 
+
+# ===== análise completa =====
+def ad_id(x):
+    r = re.search(r"'(?:sourceURL|sourceUrl)': '([^']+)'", str(x[3].get("content", "")))
+    return (r.group(1) if r else "?").split("/p/")[-1].strip("/")
+cri = collections.defaultdict(lambda: collections.Counter())
+for c, m in leads.items():
+    a = [ad_id(x) for x in m if anuncio(x)]
+    if not a: continue
+    k = a[0]; e = estagios(m); cri[k]["leads"] += 1
+    for kk in ("resp", "fotos", "periodo"): cri[k][kk] += e[kk]
+    cri[k]["valor"] += any((not x[1]) and PV.search(x[2]) for x in m)
+res["por_anuncio"] = sorted([{"anuncio": k, **dict(v)} for k, v in cri.items()], key=lambda z: -z["leads"])[:8]
+
+# carga de áudio por lead
+def seg(x):
+    c = x[3].get("content")
+    if isinstance(c, str):
+        try:
+            import ast; c = ast.literal_eval(c)
+        except Exception: c = {}
+    return int((c or {}).get("seconds") or 0)
+aud_n, aud_s = [], []
+for m in leads.values():
+    a = [x for x in m if x[1] and tipo(x) == "AudioMessage"]
+    aud_n.append(len(a)); aud_s.append(sum(seg(x) for x in a))
+res["audio_por_contato"] = {"mediana_audios": med(aud_n), "media_audios": round(sum(aud_n) / len(aud_n), 1),
+    "mediana_segundos": med(aud_s), "media_minutos": round(sum(aud_s) / len(aud_s) / 60, 1),
+    "contatos_com_3_ou_mais_audios": sum(n >= 3 for n in aud_n), "contatos_sem_audio": sum(n == 0 for n in aud_n), "total_contatos": len(aud_n)}
+allaud = [seg(x) for m in ind.values() for x in m if x[1] and tipo(x) == "AudioMessage" and seg(x)]
+res["audio_clinica_duracao_s"] = {"n": len(allaud), "mediana": med(allaud), "media": round(sum(allaud) / len(allaud), 1), "total_min": round(sum(allaud) / 60)}
+
+# chegada por hora (contatos novos) x envios da clínica por hora (seg-sáb)
+ch_h = collections.Counter(dt(chegada(m)).hour for m in leads.values() if chegada(m))
+env_h = collections.Counter(dt(x[0]).hour for m in ind.values() for x in m if humano(x) and dt(x[0]).weekday() < 6)
+res["contatos_por_hora"] = {h: ch_h.get(h, 0) for h in range(24)}
+res["envios_clinica_por_hora_seg_sab"] = {h: env_h.get(h, 0) for h in range(24)}
+res["contatos_por_dia_semana"] = dict(collections.Counter(dt(chegada(m)).weekday() for m in leads.values() if chegada(m)))
+
+# contatos sem resposta da clínica (última msg do contato há mais de 24 h)
+sr = []
+for c, m in leads.items():
+    ult = [x for x in m if not x[1] and tipo(x) != "call"]
+    if not ult: continue
+    u = ult[-1]
+    if FIM - u[0] > 24 * 3600000 and not any(x[1] and x[0] > u[0] for x in m):
+        sr.append((c, u))
+res["sem_resposta_da_clinica_24h"] = {"contatos": len(sr), "ultima_msg_era_pergunta_de_valor": sum(1 for c, u in sr if PV.search(u[2])),
+                                      "ultima_msg_era_audio": sum(1 for c, u in sr if tipo(u) == "AudioMessage")}
+
+# interesses e cidades citados pelo contato
+TOP = {"harmonização facial": r"harmoniza", "botox / toxina": r"botox|toxina", "preenchimento": r"preenchi", "lábios": r"l[áa]bio",
+       "olheiras": r"olheira", "mandíbula / queixo / contorno": r"mand[ií]bula|queixo|contorno", "rugas / linhas": r"ruga|linha[s]? de express",
+       "flacidez": r"flacid", "bigode chinês": r"bigode", "papada": r"papada", "nariz": r"nariz|rinomodel", "pele / manchas / acne": r"pele|mancha|acne|cicatriz",
+       "bioestimulador / colágeno": r"bioestim|col[áa]geno|sculptra|radiesse", "fios": r"\bfios\b|fio de pdo", "primeira vez": r"primeir[ao] (vez|procedimento)|nunca fiz"}
+tp = collections.Counter(); n_t = 0
+for m in leads.values():
+    t = " ".join(x[2].lower() for x in m if not x[1] and not anuncio(x))
+    if not t.strip(): continue
+    n_t += 1
+    for k, rx in TOP.items():
+        if re.search(rx, t): tp[k] += 1
+res["interesses_citados"] = {"contatos_com_texto": n_t, **dict(tp.most_common())}
+cid = collections.Counter()
+CIT = re.compile(r"(?:sou d[eao]|moro (?:em|no|na)|estou (?:em|no|na)|aqui (?:em|no|na)|de) ([A-ZÀ-Ú][a-zà-ú]+(?: [A-ZÀ-Ú][a-zà-ú]+)?)")
+BEL = re.compile(r"bel[ée]m|ananindeua|marituba|benevides|icoaraci|outeiro|mosqueiro", re.I)
+fora = collections.Counter(); bel = 0
+for m in leads.values():
+    t = " ".join(x[2] for x in m if not x[1] and not anuncio(x))
+    if BEL.search(t): bel += 1
+    for mm in re.finditer(r"(?:sou d[eao]|moro (?:em|no|na)|estou (?:em|no|na)) ([A-Za-zÀ-ú ]{3,24}?)(?:[,.!?\n]|$| e | mas | porém)", t, re.I):
+        nm = mm.group(1).strip().title()
+        if nm and not BEL.search(nm): fora[nm] += 1
+res["cidades"] = {"mencionam_belem_e_regiao": bel, "outras_cidades_citadas": fora.most_common(12)}
+
+# valores citados pela clínica em texto
+vl = collections.Counter(re.findall(r"R\$ ?[\d\.]+(?:,\d{2})?", " ".join(x[2] for m in ind.values() for x in m if x[1])))
+res["valores_citados_pela_clinica"] = vl.most_common(8)
+
 # volume
 dia = collections.defaultdict(lambda: [0, 0])
 for m in ind.values():
